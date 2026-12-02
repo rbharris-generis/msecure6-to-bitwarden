@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Run the converter from a checkout without installing it.
+
+Puts the project root on sys.path, then calls the CLI entry point.
+Usage: bin/msecure6_to_bitwarden INPUT [-o OUTPUT] [--folder-by-type] [--force] [--dry-run]
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from msecure6_to_bitwarden.cli import main  # noqa: E402
+
+main()

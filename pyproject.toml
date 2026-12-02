@@ -1,0 +1,24 @@
+# Packaging metadata. Installing is optional: the tool also runs from a
+# checkout with bin/msecure6_to_bitwarden or `python3 -m msecure6_to_bitwarden`.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msecure6-to-bitwarden"
+version = "0.1.0"
+description = "Offline converter from an mSecure 6 CSV export to Bitwarden JSON"
+requires-python = ">=3.9"
+dependencies = []  # standard library only, by design
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+msecure6_to_bitwarden = "msecure6_to_bitwarden.cli:main"
+
+[tool.setuptools]
+packages = ["msecure6_to_bitwarden"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,22 @@
+# --- Never commit password data -------------------------------------------
+# Block every CSV and JSON file by default. mSecure exports and Bitwarden
+# import files both contain plaintext passwords.
+*.csv
+*.json
+
+# Explicit allowlist: ONLY the synthetic fixture written for the tests.
+# Do NOT add tests/data/sample.csv (the sanitized sample) or any real export.
+!tests/data/synthetic_export.csv
+
+# --- Python / tooling -------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+# Temp files the CLI creates while writing with --force
+.msecure-convert-*.tmp
+# macOS
+.DS_Store
