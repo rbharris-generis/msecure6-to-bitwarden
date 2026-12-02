@@ -8,6 +8,12 @@ exports ("Cannot read properties of null (reading 'split')").
 
 Python 3.9+, standard library only, no network access.
 
+Tested on a real mSecure 6 export of about 1,100 items (logins, cards, secure
+notes and several other templates), imported into Bitwarden with all items
+present. mSecure does not document its CSV format, so other exports may contain
+layouts this tool has not seen. Always use `--dry-run` first and check the item
+count against mSecure.
+
 ## Usage
 
 ```bash
@@ -91,6 +97,14 @@ Recommended workflow:
   strings, hidden field type) come from Bitwarden's export format rather than
   its import documentation. A test import is the final check.
 
+## Reporting problems
+
+**Never post your export, the JSON, or any values from them in an issue.**
+The `--dry-run` summary is designed to be safe to share: it contains only
+counts, record and line numbers, field type numbers, and built-in template
+names. Paste that, and describe the problem in terms of record numbers and
+item types.
+
 ## Development
 
 ```bash
@@ -98,12 +112,16 @@ python3 -m unittest discover -s tests -t .
 ```
 
 The tests are `unittest.TestCase` classes, so `python3 -m pytest` runs them too
-if pytest is installed. All test data is synthetic. A structure-only check
-against `tests/data/sample.csv` runs when that file is present and asserts
-counts only.
+if pytest is installed. All committed test data is synthetic. To check your own
+sanitized sample (fake or dead-account data), save it as `tests/data/sample.csv`;
+it is git-ignored, and the test that reads it asserts counts only.
 
 Code layout:
 
 * `msecure6_to_bitwarden/parser.py`: banner, record assembly, column and field splitting
 * `msecure6_to_bitwarden/convert.py`: mapping to Bitwarden item dictionaries
 * `msecure6_to_bitwarden/cli.py`: arguments, file safety, summary output
+
+## License
+
+MIT. See [LICENSE](LICENSE). Not affiliated with mSecure or Bitwarden.

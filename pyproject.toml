@@ -9,7 +9,12 @@ name = "msecure6-to-bitwarden"
 version = "0.1.0"
 description = "Offline converter from an mSecure 6 CSV export to Bitwarden JSON"
 requires-python = ">=3.9"
+readme = "README.md"
+license = {text = "MIT"}
 dependencies = []  # standard library only, by design
+
+[project.urls]
+Repository = "https://github.com/rbharris-generis/msecure6-to-bitwarden"
 
 [project.optional-dependencies]
 dev = ["pytest"]

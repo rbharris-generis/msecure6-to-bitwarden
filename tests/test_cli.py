@@ -177,10 +177,12 @@ class FileSafetyTests(CliTestCase):
 
 
 class SanitizedSampleTests(unittest.TestCase):
-    """Structure check against the user's sanitized sample, if present.
+    """Optional check against your own sanitized sample export.
 
-    Asserts COUNTS only, so a failure message can never show a value.
-    Skipped when the sample is absent (it is deliberately not committed).
+    Drop a small export with fake or dead-account data at
+    tests/data/sample.csv to check that it parses with no warnings. It is
+    git-ignored, so it is never committed. Asserts COUNTS only, so a
+    failure message can never show a value. Skipped when absent.
     """
 
     SAMPLE = Path(__file__).parent / "data" / "sample.csv"
@@ -192,8 +194,7 @@ class SanitizedSampleTests(unittest.TestCase):
 
         parsed = read_input(self.SAMPLE)
         converted = convert_records(parsed.records)
-        self.assertTrue(parsed.banner_present)
-        self.assertEqual(len(parsed.records), 9)
+        self.assertGreater(len(parsed.records), 0)
         self.assertEqual(len(parsed.warnings) + len(converted.warnings), 0)
         self.assertEqual(converted.stats.items_with_fallback, 0)
 
