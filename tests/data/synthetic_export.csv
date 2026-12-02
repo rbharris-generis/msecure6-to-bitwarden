@@ -1,0 +1,20 @@
+mSecure6 CSV export file,,,,,,,
+Example Shop|1000000001,Login,Personal,,URL|2|www.example.com,Username|7|alice@example.com,,
+Example Rewards|1000000002,Membership,,,Account No.|3|00000000001,Name|0|,Date|10|,
+Example Utility (acct)|103,Login,Personal,,URL|2|www.example.net,Username|7|alice2,Password|8|Fake#Pw}*1,
+Example Portal |1000000004,Login,,Use for refills \n\nLine two\nLine three ,URL|2|https://portal.example.org/login,Username|7|,Password|8|,"Login Is First name, Last Name |0|And Year With No Spaces"
+Example Insurance (start 1-1-30)|1000000005,Secure Note,,Member ID TEST000,Text|0|Group TEST 00000,Text|0|Rx Bin 00000/ABC,Text|0|,
+Example Emergency Card|1000000006,Secure Note,"family,docs","Accounts:\nChecking - Example Bank\nSavings, CDs - Other Bank\n\nSay ""hello"" here\n\n",,,,
+Example App|1000000007,Login,,,URL|2|,Username|7|bob@example.com,Password|8|AB1|6|cd2,
+Example Visa|1000000008,Credit Card,Personal,customer service\n555-0100\n+1-555-0101 (intl),Card No.|12|4111 1111 1111 1111,Expiration Date|11|09/2030,Name|0|Test Holder,Security Code|9|123
+Example Bank|1000000009,Bank Account,,,Account Number|9|000111222,Routing Number|3|000000000,Branch Phone|4|555-0102,
+Example Gym Locker|1000000010,My Custom Template,,,Combination|6|10-20-30,Notes Field|1|bring lock,Mystery|99|future type,
+Example Mail|1000000011,Email Account,,,Username|7|carol@example.com,Password|8|mailpw,Incoming Server|0|imap.example.com,Backup Code|13|JBSWY3DPEHPK3PXP,
+Example Second Card|1000000012,Credit Card,,,Card No.|12|5555-5555-5555-4444,Expires|10|2031-02-28,Name on Card|0|Test Holder,CVV|9|456
+Example Odd Card|1000000013,Credit Card,,,Card No.|12|378282246310005,Expiration Date|11|sometime soon,
+Example Multi Login|1000000014,Login,"a,b,c",,URL|2|https://one.example,URL|2|https://two.example,Username|7|first,Username|7|second,Password|8|pw1,Password|8|pw2,One-time|13|otpauth://totp/Example?secret=JBSWY3DPEHPK3PXP
+"Example, With Comma|1000000015",Secure Note,,"note, with comma",Email|5|dave@example.com,Phone|4|555-0103,Date|10|01/02/2030,Month|11|03/2031
+Example Raw Breaks|1000000016,Login,,first line
+second line
+
+third line,URL|2|https://raw.example,Username|7|erin@example.com,
